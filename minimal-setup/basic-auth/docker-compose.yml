@@ -43,7 +43,19 @@ services:
               "DefaultShareDuration": 0,
               "ShareDurations": [0, 7, 15, 30, 90, 365],
               "EnableOpenInOhifViewer3": true,
-              "OhifViewer3PublicRoot": "http://localhost/ohif/"
+              "OhifViewer3PublicRoot": "http://localhost/ohif/",
+              "CustomButtons": {
+                "study": [
+                  {
+                  "HttpMethod": "GET",
+                  "Id": "custom-series-get",
+                  "Tooltip": "3D Slicer",
+                  "Target": "_blank",
+                  "Icon": "bi bi-alarm",
+                  "Url": "slicer://viewer/?studyUID={StudyInstanceUID}&access_token={study-resource-token/download-instant-link}&dicomweb_endpoint=http%3A%2F%2F192.168.68.143%2Fshares%2Fdicom-web"
+                  }
+                ]
+              }
             },
             "Tokens" : {
               "ShareType": "stone-viewer-publication"
